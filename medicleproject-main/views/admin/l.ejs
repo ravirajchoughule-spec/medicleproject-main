@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Login - Medical Billing Software</title>
+  
+  <!-- FontAwesome Icons -->
+  <script src="https://kit.fontawesome.com/9fcccfb1eb.js" crossorigin="anonymous"></script>
+  
+  <!-- Custom Modern Login Stylesheet -->
+  <link rel="stylesheet" href="/login.css">
+</head>
+
+<body>
+
+  <nav class="navbar1">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+      <a class="navbar-brand" href="#">
+        <img src="/img/medical 5.png" alt="Logo" style="height: 48px;">
+      </a>
+    </div>
+  </nav>
+
+  <section class="mainsection">
+    <div class="login-grid">
+      <!-- Left side Panel (Intro) -->
+      <div class="intro-panel">
+        <img src="/img/medical 5.png" alt="Medical Software Logo">
+        <h1 class="intro-title">Medical Billing &amp;<br>Management System</h1>
+        <p class="intro-desc">
+          Redesigned UI with sleek HSL variables, fluid layouts, and complete responsiveness. Keep track of customer credits, sales reports, current stock alerts, and medical details seamlessly.
+        </p>
+      </div>
+
+      <!-- Right side Panel (Form) -->
+      <div class="form-wrapper">
+        <div class="form-header">
+          <h2><span>Secure</span> Login</h2>
+        </div>
+        
+        <form action="/user-login" method="post">
+          <div class="form-group">
+            <label class="form-label" for="username">Username</label>
+            <div class="input-container">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" id="username" name="username" required class="form-input" placeholder="Enter username">
+            </div>
+            <div class="form-text">Your unique administrative username.</div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="input-container">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="password" name="password" required class="form-input" placeholder="Enter password">
+            </div>
+            <div class="form-text">Your unique administrative password.</div>
+          </div>
+          
+          <% if(warn !== "") { %>
+            <div class="error-msg">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span><%- warn %></span>
+            </div>
+          <% } %>
+          
+          <button type="submit" class="btn-submit">
+            <i class="fa-solid fa-shield-halved"></i> Secure Login
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+      <p>2026 &copy; Medical Billing System. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>

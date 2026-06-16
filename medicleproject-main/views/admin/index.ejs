@@ -1,0 +1,266 @@
+<%-include('navbar.ejs')%>
+
+<!-- Chart.js CDN for interactive data visualization -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="main-title">Dashboard</h2>
+        <span class="badge status-badge paid fw-bold py-2 px-3"><i class="fa-solid fa-clock"></i> &nbsp; Live System</span>
+    </div>
+
+    <!-- Stats Cards Grid -->
+    <div class="stat-cards">
+        <div class="stat-cards-item">
+            <div class="stat-cards-icon purple">
+                <i class="fa-solid fa-user-injured"></i>
+            </div>
+            <div class="stat-cards-info">
+                <p class="stat-cards-info__num"><%=ttl.ttlcount%></p>
+                <p class="stat-cards-info__title">Total Customers</p>
+            </div>
+        </div>
+
+        <div class="stat-cards-item">
+            <div class="stat-cards-icon purple">
+                <i class="fa-solid fa-truck-field"></i>
+            </div>
+            <div class="stat-cards-info">
+                <p class="stat-cards-info__num"><%=ttp.ttlparty%></p>
+                <p class="stat-cards-info__title">Suppliers / Parties</p>
+            </div>
+        </div>
+
+        <div class="stat-cards-item">
+            <div class="stat-cards-icon purple">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+            </div>
+            <div class="stat-cards-info">
+                <p class="stat-cards-info__num"><%-ttl_bill.ttl_b%></p>
+                <p class="stat-cards-info__title">Total Invoices</p>
+            </div>
+        </div>
+
+        <div class="stat-cards-item">
+            <div class="stat-cards-icon purple">
+                <i class="fa-solid fa-capsules"></i>
+            </div>
+            <div class="stat-cards-info">
+                <p class="stat-cards-info__num"><%-ttl_med.ttl_m%></p>
+                <p class="stat-cards-info__title">Total Medicines</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row align-items-stretch">
+        <!-- Today's Report Table -->
+        <div class="col-md-6 col-xl-5 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <h4 class="mb-4 text-primary d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-chart-pie"></i> Today's Report
+                </h4>
+                <div class="table-responsive border-0 shadow-none m-0">
+                    <table class="table table-striped text-center">
+                        <tbody>
+                            <tr>
+                                <td class="fw-bold text-start ps-4">Total Sales</td>
+                                <td class="text-success fw-bold fs-5">&#8377; <%-ttl_sell%></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold text-start ps-4">Total Purchases (Expenses)</td>
+                                <td class="text-danger fw-bold fs-5">&#8377; <%-ttl_exp%></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stock Warnings Card -->
+        <div class="col-md-6 col-xl-7 mb-4">
+            <div class="row h-100 align-content-start">
+                <div class="col-md-6 mb-3">
+                    <a href="/medicine?warn=oos" class="d-block h-100">
+                        <div class="stat-cards-item border border-danger h-100">
+                            <div class="stat-cards-icon" style="background-color: hsla(350, 89%, 60%, 0.1); color: var(--danger);">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                            </div>
+                            <div class="stat-cards-info">
+                                <p class="stat-cards-info__num text-danger"><%-ttl_out.ttlo%></p>
+                                <p class="stat-cards-info__title text-danger">Out Of Stock</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <a href="/medicine?warn=exp" class="d-block h-100">
+                        <div class="stat-cards-item border border-warning h-100">
+                            <div class="stat-cards-icon" style="background-color: hsla(38, 92%, 50%, 0.1); color: var(--warning);">
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                            </div>
+                            <div class="stat-cards-info">
+                                <p class="stat-cards-info__num text-warning"><%-ttlexp.ttle%></p>
+                                <p class="stat-cards-info__title text-warning">Expired Medicines</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Action Links -->
+    <h3 class="mb-4 mt-2 fw-bold text-dark d-flex align-items-center gap-2">
+        <i class="fa-solid fa-bolt text-warning"></i> Quick Operations
+    </h3>
+    
+    <div class="row mb-5">
+        <div class="col-md-4 col-xl-3 mt-2">
+            <a href="/sale-product" class="d-block">
+                <div class="stat-cards-item1 border border-primary">
+                    <i class="fa-solid fa-file-medical"></i>
+                    <h6 class="stat-cards-info__title1">Create New Invoice</h6>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 col-xl-3 mt-2">
+            <a href="/addcustomer" class="d-block">
+                <div class="stat-cards-item1 border border-primary">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <h6 class="stat-cards-info__title1">Add New Customer</h6>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 col-xl-3 mt-2">
+            <a href="/addpurchase" class="d-block">
+                <div class="stat-cards-item1 border border-primary">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <h6 class="stat-cards-info__title1">Add New Purchase</h6>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 col-xl-3 mt-2">
+            <a href="/add-party" class="d-block">
+                <div class="stat-cards-item1 border border-primary">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <h6 class="stat-cards-info__title1">Add Supplier / Party</h6>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 col-xl-3 mt-2">
+            <a href="/bill-list" class="d-block">
+                <div class="stat-cards-item1 border border-primary">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    <h6 class="stat-cards-info__title1">Sales Reports</h6>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 col-xl-3 mt-2">
+            <a href="/all-purchases" class="d-block">
+                <div class="stat-cards-item1 border border-primary">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <h6 class="stat-cards-info__title1">Purchase Records</h6>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 col-xl-3 mt-2">
+            <a href="/credits" class="d-block">
+                <div class="stat-cards-item1 border border-primary">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <h6 class="stat-cards-info__title1">Add / Manage Credit</h6>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Analytics Chart Section -->
+    <div class="card border-0 shadow-sm p-4 mb-4">
+        <h4 class="mb-4 text-primary d-flex align-items-center gap-2">
+            <i class="fa-solid fa-chart-line"></i> Sales Analytics Trend
+        </h4>
+        <div style="position: relative; height: 320px; width: 100%;">
+            <canvas id="myChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Make sure DOM and Chart.js are loaded
+    document.addEventListener("DOMContentLoaded", () => {
+        const xValues = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        // Placeholder data to showcase a premium gradient area trend chart
+        const yValues = [12, 19, 15, 25, 22, 30, 45, 35, 52, 48, 60, 68];
+
+        const ctx = document.getElementById("myChart").getContext("2d");
+        
+        // Gradient fill
+        const primaryGlow = ctx.createLinearGradient(0, 0, 0, 300);
+        primaryGlow.addColorStop(0, "rgba(26, 188, 156, 0.4)");
+        primaryGlow.addColorStop(1, "rgba(26, 188, 156, 0.0)");
+
+        new Chart(ctx, {
+            type: "line",
+            data: {
+                labels: xValues,
+                datasets: [{
+                    label: "Monthly Sales Value (x1000 \u20B9)",
+                    fill: true,
+                    tension: 0.4, // Curved modern look
+                    backgroundColor: primaryGlow,
+                    borderColor: "rgb(26, 188, 156)", // Emerald/Teal line
+                    borderWidth: 3,
+                    pointBackgroundColor: "rgb(26, 188, 156)",
+                    pointBorderColor: "#fff",
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    data: yValues
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: "#7f8c8d",
+                            font: {
+                                family: "'Plus Jakarta Sans', sans-serif",
+                                weight: 600
+                            }
+                        }
+                    },
+                    y: {
+                        grid: {
+                            color: "#f1f2f6"
+                        },
+                        ticks: {
+                            color: "#7f8c8d",
+                            font: {
+                                family: "'Plus Jakarta Sans', sans-serif",
+                                weight: 600
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+
+<%-include('footer.ejs')%>

@@ -1,0 +1,257 @@
+/*
+ * Medical Software - Modern Login Layout Styling
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary: hsl(162, 76%, 41%);
+  --primary-hover: hsl(162, 76%, 34%);
+  --bg-dark: hsl(222, 47%, 11%);
+  --bg-gradient: linear-gradient(135deg, hsl(222, 47%, 11%) 0%, hsl(223, 47%, 20%) 100%);
+  --text-main: hsl(224, 71%, 4%);
+  --text-muted: hsl(215, 16%, 47%);
+  --radius: 16px;
+  --transition: all 0.25s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar1 {
+  background-color: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 12px 0;
+}
+
+.navbar-brand img {
+  height: 50px;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* Ensure white logo visibility */
+}
+
+/* Main Section */
+.mainsection {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.login-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  max-width: 1000px;
+  width: 100%;
+  align-items: center;
+}
+
+.intro-panel {
+  padding-right: 20px;
+}
+
+.intro-panel img {
+  max-width: 320px;
+  height: auto;
+  margin-bottom: 24px;
+  filter: brightness(0) invert(1);
+}
+
+.intro-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.intro-desc {
+  font-size: 1rem;
+  color: hsl(215, 20%, 75%);
+  line-height: 1.6;
+}
+
+/* Glassmorphic Form Card */
+.form-wrapper {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+  transition: var(--transition);
+}
+
+.form-wrapper:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.form-header h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.form-header h2 span {
+  color: var(--primary);
+}
+
+/* Inputs */
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: hsl(215, 20%, 80%);
+}
+
+.input-container {
+  position: relative;
+}
+
+.input-container i {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: hsl(215, 20%, 65%);
+  font-size: 1rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 16px 14px 46px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: var(--transition);
+  outline: none;
+}
+
+.form-input:focus {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px hsla(162, 76%, 41%, 0.25);
+}
+
+.form-text {
+  font-size: 0.78rem;
+  color: hsl(215, 15%, 55%);
+  margin-top: 6px;
+}
+
+/* Error Text */
+.error-msg {
+  color: hsl(350, 89%, 60%);
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Button */
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--primary) !important;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px hsla(162, 76%, 41%, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-submit:hover {
+  background-color: var(--primary-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px hsla(162, 76%, 41%, 0.4);
+}
+
+.btn-submit:active {
+  transform: translateY(1px);
+}
+
+/* Footer */
+footer {
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: center;
+  font-size: 0.85rem;
+  color: hsl(215, 15%, 55%);
+}
+
+footer a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 900px) {
+  .login-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    max-width: 480px;
+  }
+  
+  .intro-panel {
+    text-align: center;
+    padding-right: 0;
+  }
+  
+  .intro-panel img {
+    max-width: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-wrapper {
+    padding: 30px 20px;
+  }
+  
+  .intro-title {
+    font-size: 1.8rem;
+  }
+}
